@@ -1,0 +1,315 @@
+/* --- Общая стилистика --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f8fffb; /* очень светлый пастельно-зеленый фон */
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- HEADER --- */
+.header {
+    background: #2d6b4d; /* приглушенный темно-зеленый */
+    padding: 0;
+    color: white;
+    border-bottom: 3px solid #7bcba6; /* пастельный зеленый акцент */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #e8f5ee; /* светлый пастельный зеленый */
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+.nav {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    background: #1f4a35; /* приглушенный темно-зеленый */
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #3a6b52;
+}
+
+.nav a {
+    color: #e8f5ee;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+}
+
+.nav a:hover {
+    background: #7bcba6; /* пастельный зеленый */
+    color: #1f4a35; /* темно-зеленый текст при наведении */
+}
+
+/* --- Контейнер --- */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- КАРТОЧКИ --- */
+.card {
+    background: white;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border: 1px solid #e0f0e8; /* очень светлая пастельно-зеленая граница */
+}
+
+/* --- ФОРМЫ --- */
+.form-wrapper {
+    max-width: 440px;
+    margin: 3rem auto;
+    flex: 1;
+}
+
+.form-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-card label {
+    font-weight: 600;
+    color: #2d6b4d; /* приглушенный темно-зеленый */
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-card input {
+    padding: 0.75rem 1rem;
+    border: 1px solid #c8e6d5; /* пастельная зеленая граница */
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    background: white;
+}
+
+.form-card input:focus {
+    outline: none;
+    border-color: #7bcba6; /* пастельный зеленый */
+    box-shadow: 0 0 0 3px rgba(123, 203, 166, 0.1); /* пастельное свечение */
+}
+
+/* --- КНОПКИ --- */
+button, .btn {
+    background: #7bcba6; /* пастельный зеленый */
+    border: none;
+    padding: 0.875rem 2rem;
+    border-radius: 6px;
+    color: #1f4a35; /* темно-зеленый текст */
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+button:hover, .btn:hover {
+    background: #68b894; /* чуть более насыщенный пастельный зеленый */
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(123, 203, 166, 0.3);
+}
+
+/* --- ТИПОГРАФИЯ --- */
+h1, h2, h3 {
+    color: #2d6b4d; /* приглушенный темно-зеленый */
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: 2rem;
+    letter-spacing: -0.5px;
+}
+
+h2 {
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+/* --- Сообщения --- */
+.error {
+    background: #ffe8e8; /* пастельный красный */
+    padding: 1rem;
+    border-radius: 6px;
+    color: #8b4513; /* приглушенный красный */
+    text-align: center;
+    border-left: 4px solid #e6b8b8;
+    font-weight: 500;
+}
+
+.success {
+    background: #e8f5ee; /* пастельный зеленый */
+    padding: 1rem;
+    border-radius: 6px;
+    color: #2d6b4d; /* приглушенный зеленый */
+    text-align: center;
+    border-left: 4px solid #7bcba6;
+}
+
+/* --- СЕТКА ИГР --- */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.game-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border: 1px solid #e0f0e8; /* пастельная зеленая граница */
+    transition: all 0.2s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+}
+
+.game-card a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.game-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-bottom: 1px solid #e0f0e8; /* пастельная зеленая граница */
+}
+
+.game-card-content {
+    padding: 1.5rem;
+}
+
+.game-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: #2d6b4d; /* приглушенный темно-зеленый */
+}
+
+.text-muted {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.no-photo {
+    width: 100%;
+    height: 180px;
+    background: #e8f5ee; /* пастельный зеленый фон */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-style: italic;
+}
+
+/* --- УТИЛИТЫ --- */
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 2rem 0;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+
+/* --- FOOTER --- */
+.footer {
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+    color: #5a7a6b; /* приглушенный зеленовато-серый */
+    border-top: 1px solid #e0f0e8; /* пастельная зеленая граница */
+    background: white;
+}
+
+/* --- АДАПТИВ --- */
+@media (max-width: 768px) {
+    .header-inner {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem 0;
+    }
+
+    .nav {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .flex-between {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+
+    .form-wrapper {
+        margin: 2rem auto;
+    }
+
+    .card {
+        padding: 1.5rem;
+    }
+
+    .badge {
+        display: inline-block;
+        background: #eee;
+        padding: 4px 10px;
+        border-radius: 6px;
+        margin-right: 6px;
+        font-size: 0.9rem;
+    }
+
+}
