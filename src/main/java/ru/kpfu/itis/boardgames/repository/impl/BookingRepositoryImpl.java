@@ -48,7 +48,6 @@ public class BookingRepositoryImpl implements BookingRepository {
         return booking;
     }
 
-    //бронирования на игру у создателя игры
     @Override
     public List<Booking> findByGameId(Long gameId) {
         List<Booking> bookings = new ArrayList<>();

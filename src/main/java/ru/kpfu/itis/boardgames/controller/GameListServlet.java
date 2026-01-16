@@ -23,7 +23,6 @@ public class GameListServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
 
-        // пока простая версия все доступные
         req.setAttribute("games", gameService.findAvailableGames());
 
         req.getRequestDispatcher("games.ftlh").forward(req, resp);

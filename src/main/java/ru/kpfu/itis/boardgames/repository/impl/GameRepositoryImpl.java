@@ -13,23 +13,6 @@ import java.util.List;
 import java.util.Locale;
 
 public class GameRepositoryImpl implements GameRepository {
-//    @Override
-//    public List<Game> findByTitle(String title) {
-//        List<Game> games = new ArrayList<>();
-//        String sql = "SELECT * FROM categories WHERE title = ?";
-//        try (Connection connection = Dbconnection.getConnection();
-//        PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
-//            preparedStatement.setString(1, title);
-//            try (ResultSet resultSet = preparedStatement.executeQuery()) {
-//                while (resultSet.next()) {
-//                    games.add(mapRowToGame(resultSet));
-//                }
-//            }
-//         } catch (SQLException e) {
-//            throw new RuntimeException(e);
-//        }
-//        return games;
-//    }
 
     private Game mapRowToGame(ResultSet resultSet) throws SQLException {
         Game game = new Game();

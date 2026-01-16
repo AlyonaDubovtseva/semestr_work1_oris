@@ -45,14 +45,11 @@ public class AppContextListener implements ServletContextListener {
         gameService.setGameRepository(gameRepository);
         bookingService.setBookingRepository(bookingRepository);
         categoryService.setCategoryRepository(categoryRepository);
-
         context.setAttribute("fileService", fileService);
-
         context.setAttribute("userService", userService);
         context.setAttribute("gameService", gameService);
         context.setAttribute("bookingService", bookingService);
         context.setAttribute("categoryService", categoryService);
-
         context.setAttribute("userRepository", userRepository);
         context.setAttribute("gameRepository", gameRepository);
         context.setAttribute("bookingRepository", bookingRepository);
@@ -64,5 +61,6 @@ public class AppContextListener implements ServletContextListener {
     @Override
     public void contextDestroyed(ServletContextEvent sce) {
         System.out.println("Контекст уничтожен");
+        Dbconnection.destroy();
     }
 }

@@ -38,7 +38,6 @@ document.getElementById("add-category-btn").addEventListener("click", async () =
 
         const json = JSON.parse(text);
 
-        // Добавляем новую категорию в список
         list.innerHTML += `
             <label style="display:block; margin-bottom:4px;">
                 <input type="checkbox" name="categories" value="${json.id}" checked>

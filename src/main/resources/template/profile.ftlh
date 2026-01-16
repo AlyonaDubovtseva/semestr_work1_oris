@@ -33,7 +33,7 @@
     <div class="card">
         <#list bookings as b>
             <p>
-                Игра #${b.gameId}
+                ${b.game.title}
                 (<a href="/boardgames/gamesview?id=${b.gameId}">открыть</a>)
                 —
             <form action="/boardgames/bookingscancel" method="post" style="display:inline">

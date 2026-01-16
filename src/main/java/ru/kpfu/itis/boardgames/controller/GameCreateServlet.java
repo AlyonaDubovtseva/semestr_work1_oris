@@ -26,7 +26,7 @@ public class GameCreateServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
 
-        // Загружаем все категории для выбора
+
         try {
             req.setAttribute("categories", gameService.findAllCategories());
         } catch (SQLException e) {
@@ -51,12 +51,11 @@ public class GameCreateServlet extends HttpServlet {
         game.setMaxPlayers(Integer.parseInt(req.getParameter("maxPlayers")));
         game.setCreatorId(currentUser.getId());
 
-        // берём дату и время как строки и сразу сохраняем
         String date = req.getParameter("eventDate");
         String time = req.getParameter("eventTime");
 
         if (date != null && time != null && !date.isEmpty() && !time.isEmpty()) {
-            game.setEventTime(date + " " + time); // формат: 2025-11-14 19:00
+            game.setEventTime(date + " " + time);
         }
 
         try {

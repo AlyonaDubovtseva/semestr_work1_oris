@@ -65,7 +65,6 @@ public class UserServiceImpl implements UserService {
         }
 
 
-
         String hashPassword = new BCryptPasswordEncoder().encode(user.getPassword());
         user.setPassword(hashPassword);
 

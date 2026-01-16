@@ -16,6 +16,7 @@ public class Booking {
     private String userEmail;
     private String gameTitle;
     private Integer maxPlayers;
+    private Game game;
 
     public Booking() {}
     public Booking(Long id, Long userId, Long gameId, LocalDateTime bookingDate, Integer playersCount, BookingStatus status, LocalDateTime createdAt, String userName, String userEmail, String gameTitle, Integer maxPlayers) {
@@ -39,6 +40,14 @@ public class Booking {
     public void setId(Long id) {
         this.id = id;
     }
+
+    public Game getGame() {
+        return game;
+    }
+    public void setGame(Game game) {
+        this.game = game;
+    }
+
 
     public Long getUserId() {
         return userId;

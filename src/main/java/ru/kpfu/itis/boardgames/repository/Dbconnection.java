@@ -26,7 +26,6 @@ public class Dbconnection {
 
         dataSource = new HikariDataSource(config);
 
-        System.out.println("HikariCP: pool успешно создан");
     }
 
     public static Connection getConnection() throws SQLException {

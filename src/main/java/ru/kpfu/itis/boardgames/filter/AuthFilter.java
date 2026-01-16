@@ -36,7 +36,6 @@ public class AuthFilter implements Filter {
             req.setAttribute("currentUser", currentUser);
         }
 
-        // ---------- PUBLIC (доступно всем) ----------
         boolean isAuthPage =
                 path.equals(context + "/login") ||
                         path.equals(context + "/register");
@@ -46,47 +45,35 @@ public class AuthFilter implements Filter {
                         path.startsWith(context + "/static/") ||
                         path.startsWith(context + "/uploads/");
 
-        // ---------- POST-only endpoints ----------
         boolean isPostOnlyPath =
                 path.equals(context + "/bookingscreate") ||
-                        path.equals(context + "/gamesdeleteedit") ||
-                        path.equals(context + "/categoriesadd");   // ← AJAX добавление категорий
+                        path.equals(context + "/categoriesadd");
 
-        // ---------- ЛОГИКА НЕАВТОРИЗОВАННОГО ----------
         if (!loggedIn) {
 
-            // Разрешаем login/register/static/uploads
             if (isAuthPage || isPublic) {
                 filterChain.doFilter(req, resp);
                 return;
             }
 
-            // Запрещаем GET на POST-only
             if (isPostOnlyPath && !method.equals("POST")) {
                 resp.sendRedirect(context + "/login");
                 return;
             }
 
-            // Разрешаем POST на POST-only
             if (isPostOnlyPath && method.equals("POST")) {
                 filterChain.doFilter(req, resp);
                 return;
             }
 
-            // Всё остальное — запрещаем без логина
             resp.sendRedirect(context + "/login");
             return;
         }
-
-        // ---------- ЛОГИКА АВТОРИЗОВАННОГО ----------
-
-        // Запрещаем GET на POST-only
         if (isPostOnlyPath && !method.equals("POST")) {
             resp.sendRedirect(context + "/games");
             return;
         }
 
-        // Всё норм
         filterChain.doFilter(req, resp);
     }
 }

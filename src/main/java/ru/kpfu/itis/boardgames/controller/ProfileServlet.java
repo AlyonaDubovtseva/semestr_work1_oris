@@ -33,7 +33,14 @@ public class ProfileServlet extends HttpServlet {
 
         req.setAttribute("user", currentUser);
         req.setAttribute("createdGames", gameService.findByCreator(currentUser.getId()));
-        req.setAttribute("bookings", bookingService.findBookingsByUser(currentUser.getId()));
+        var bookings = bookingService.findBookingsByUser(currentUser.getId());
+
+        for (var b : bookings) {
+            b.setGame(gameService.findById(b.getGameId()));
+        }
+
+        req.setAttribute("bookings", bookings);
+
 
         req.getRequestDispatcher("profile.ftlh").forward(req, resp);
     }

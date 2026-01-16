@@ -8,7 +8,6 @@ import ru.kpfu.itis.boardgames.model.User;
 import ru.kpfu.itis.boardgames.service.GameService;
 
 import java.io.IOException;
-import java.time.LocalDateTime;
 
 @WebServlet("/gamesdeleteedit")
 public class GameDeleteEditServlet extends HttpServlet {
@@ -46,22 +45,22 @@ public class GameDeleteEditServlet extends HttpServlet {
         Long id = Long.parseLong(req.getParameter("id"));
         String action = req.getParameter("action");
 
-        // --------------------------------------
-        //       ЕСЛИ УДАЛЕНИЕ — УДАЛЯЕМ И ВЫХОДИМ
-        // --------------------------------------
         if ("delete".equals(action)) {
             try {
+                Game deletedGame = gameService.findById(id);
+                String title = deletedGame.getTitle();
+
                 gameService.deleteGame(id, currentUser.getId());
-                resp.sendRedirect(req.getContextPath() + "/games?success=Игра удалена");
+
+                resp.sendRedirect(req.getContextPath()
+                        + "/gamesdeletesuccess?title=" + java.net.URLEncoder.encode(title, "UTF-8"));
             } catch (IllegalArgumentException e) {
                 resp.sendRedirect(req.getContextPath() + "/games?error=" + e.getMessage());
             }
-            return; // <<< ВАЖНО!
+            return;
         }
 
-        // --------------------------------------
-        //       РЕДАКТИРОВАНИЕ
-        // --------------------------------------
+
 
         Game game = gameService.findById(id);
 
